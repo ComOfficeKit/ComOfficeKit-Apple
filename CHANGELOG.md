@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+## 1.17.0 — 2026-12-01
+
+In Word documents, shapes and text boxes can be edited and the edits are saved, pictures that fill shapes are drawn,
+and a merged table cell spans its rows. Members are added; nothing in the API changes or goes away. The evaluation key
+in the README works until 2027-01-01.
+
+- **New: moving, sizing and deleting a floating shape.**
+  `WordSceneEditor.setFloatingShapeGeometry(hostID:shapeIndex:hOffsetPt:vOffsetPt:widthPt:heightPt:caret:in:)`
+  moves and sizes drawing `shapeIndex` of paragraph `hostID`'s `floatingShapes`, one shape or a whole group, as Word
+  does: a group's shapes scale with it, and the drawing's copy for older readers moves with it.
+  `setShapeLeafFrame(hostID:shapeIndex:leafIndex:xPt:yPt:widthPt:heightPt:caret:in:)` moves and sizes one shape in a
+  group, which stays where it is. `removeFloatingShape(hostID:shapeIndex:caret:in:)` deletes a shape or a group. Each
+  returns nil when the drawing cannot be changed, and the edit is saved by `DocumentWriter.save`.
+- **New: the shape under a click.** `WordLayoutHitTest.shape(at:pageIndex:in:)` gives the shape a click lands on, as
+  Word picks one. Its `WordLayoutShape.reference`, a `WordShapeReference` (`paragraphID`, `shapeIndex`, `leafIndex`),
+  names it for the three functions above, and is nil for a shape that cannot be changed: a SmartArt's, one in line
+  with the text, or one written as VML alone. `drawingFrame` is the frame of the whole drawing it belongs to.
+- **New: pictures that fill shapes.** A shape filled with a picture, which is how Word crops a photo to a circle or a
+  box, is now a shape whose `WordShapeLeaf.picture` (a `WordShapePicture`: `image`, `crop`, `fillRect`) holds it, and
+  it is drawn inside the shape's outline, in a group too. Until now such a shape was read as a floating picture. If you
+  draw pages on your own canvas, read `WordLayoutShape.picture` and `WordShapePicture.drawRect(in:)`.
+- **Text typed into a text box is saved.** A text box as Word writes it, with its copy for older readers, lost on save
+  the text typed into it.
+- **A text box moved, sized or rewrapped with `WordSceneEditor.updatingTextBox` is saved where it was put.** Until now
+  the change was lost on save. A fill set with `withFill` on a text box read from a file is not saved yet.
+- **The text inside a shape can be edited.** A click on a shape's label puts the caret in it; the label can be typed
+  in, and the edit is saved. A click goes into a text box only inside it.
+- **A table cell merged down over several rows spreads its content over them**, as Word does, instead of stretching
+  the first row.
+
 ## 1.16.0 — 2026-11-26
 
 Flipped shapes, and flipped or rotated groups, in presentations are drawn as PowerPoint draws them. Three members are
