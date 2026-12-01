@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.17.1 — 2026-12-02
+
+A fix: a fill set on a text box read from a file is now saved. In 1.17.0, `WordSceneEditor.updatingTextBox` with
+`withFill`, a colour or no fill, changed the box until the document was saved and was lost after it. A text box
+written as VML alone, as older versions of Word write one, now also keeps its wrap and its side of the text when saved.
+Nothing in the API changes. The evaluation key in the README works until 2027-01-01.
+
 ## 1.17.0 — 2026-12-01
 
 In Word documents, shapes and text boxes can be edited and the edits are saved, pictures that fill shapes are drawn,
