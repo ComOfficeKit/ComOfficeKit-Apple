@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 1.18.0 — 2026-12-05
+
+In spreadsheets, whole rows and columns can be formatted, and several ranges can be selected at once. Members are
+added; nothing in the API changes or goes away. The evaluation key in the README works until 2027-01-01.
+
+- **New: whole-row and whole-column formats.**
+  - `RowProperties.format` and `ColumnProperties.format` hold a row's or a column's own format, with new
+    initializers taking `format:`; the old ones stay.
+  - `SheetScene.lineFormat(at:)` gives the format an empty cell shows: its row's, else its column's.
+  - `WorkbookSceneEditor.settingFormat(ofRows:sheetIndex:in:transform:)`, `settingFormat(ofColumns:…)` and
+    `settingFormatOfSheet(sheetIndex:in:transform:)` format whole rows, whole columns or the whole sheet, as Excel's
+    Home tab does. `SpreadsheetWriter.save` writes them back, and rows and columns left alone keep their bytes.
+- **Empty cells are drawn with their row's or column's format.** A whole row filled in Excel is drawn filled all the
+  way across, not only in the cells that hold data. Where a formatted row crosses a formatted column, the row's format
+  wins, as in Excel.
+- **New: `SheetSelection`, several ranges selected.** It holds the ranges in the order they were made, the active cell
+  and range, and their rows and columns. `Kind` tells cells from whole rows, whole columns and the sheet, and
+  `wholeRows(_:)` and `wholeColumns(_:)` build those. `copyArea` and `isCopyable` follow Excel's rule for copying
+  several ranges. `SheetSelectionAggregates` sums a selection for a status bar, each cell counted once.
+
 ## 1.17.1 — 2026-12-02
 
 A fix: a fill set on a text box read from a file is now saved. In 1.17.0, `WordSceneEditor.updatingTextBox` with

@@ -1,9 +1,9 @@
 // swift-tools-version:5.9
-// ComOffice for Apple platforms 1.17.1. Both products are binary targets: SwiftPM downloads
+// ComOffice for Apple platforms 1.18.0. Both products are binary targets: SwiftPM downloads
 // them from this repository's Releases and verifies them by checksum.
 import PackageDescription
 
-let version = "1.17.1"
+let version = "1.18.0"
 let base = "https://github.com/ComOfficeKit/ComOfficeKit-Apple/releases/download/\(version)"
 
 let package = Package(
@@ -14,7 +14,7 @@ let package = Package(
         .library(name: "AppleRender", targets: ["AppleRender"]),
     ],
     targets: [
-        .binaryTarget(name: "DocumentCore", url: "\(base)/DocumentCore.xcframework.zip", checksum: "36e489acbadb6dcbf169badd76260a2e7a8d31fdc573a59904821b5fd6d9ca4a"),
-        .binaryTarget(name: "AppleRender", url: "\(base)/AppleRender.xcframework.zip", checksum: "090f8c024e2583d0c4c7626ece48e85be9a445072fde92c7ab86a7388c420e25"),
+        .binaryTarget(name: "DocumentCore", url: "\(base)/DocumentCore.xcframework.zip", checksum: "76d078d9d8cd743378a26017e7f3ac202bad1433443bc36938b273247db310d2"),
+        .binaryTarget(name: "AppleRender", url: "\(base)/AppleRender.xcframework.zip", checksum: "191d56a2f44055443f3cd0bbad44884b1cc527f094b31b50cc13dc8b8be29c6a"),
     ]
 )
