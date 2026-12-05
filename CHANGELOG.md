@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.18.1 — 2026-12-05
+
+Nothing in the Apple SDK's API or behaviour changes. This release keeps the Apple version in step with Windows and
+Linux. The evaluation key in the README works until 2027-01-01.
+
 ## 1.18.0 — 2026-12-05
 
 In spreadsheets, whole rows and columns can be formatted, and several ranges can be selected at once. Members are
