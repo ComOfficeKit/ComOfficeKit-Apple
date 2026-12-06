@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 1.19.1 — 2026-12-06
+
+Spreadsheets can now be opened from and saved to CSV and TSV files. Members are added; nothing in the API changes or
+goes away. The evaluation key in the README works until 2027-01-01. (There was no 1.19.0 for Apple platforms; this
+release carries its additions.)
+
+- **New: `DelimitedWorkbook`.**
+  - `opening(text:delimiter:sheetName:seedURL:)` opens a file's text as a workbook of one sheet, each field typed as
+    if it had been typed into its cell, and returns the file's `Layout` to save it back with. It needs the CSV import
+    permission in the licence.
+  - `save(_:to:delimiter:encoding:layout:)` writes a sheet, staged and then swapped in, and returns the encoding it
+    wrote: the one asked for, or UTF-8 with a byte order mark when a character has no place in it.
+  - Saved over the kind of file it came from, with its `Layout`, a cell that was not edited is written as the file had
+    it (`00123` stays `00123`, `1.50` stays `1.50`), and a typed cell as it was typed. A file saved without a change
+    comes back byte for byte: its encoding and byte order mark, each line's own line break, even in a file that mixes
+    them, quotes, spaces, empty fields and blank lines.
+  - A line typed into an empty file ends in `\r\n`, as Excel writes a new file.
+  - `delimiter(forExtension:)`, `sheetName(forFile:)` and `text(of:delimiter:layout:)` do the rest.
+- **New: `PlainTextEncoding` and `PlainTextCodec.decodeDetectingEncoding(_:)`.** It reads a file's bytes and says
+  which of seven encodings they were in (UTF-8 with or without a byte order mark, UTF-16 in either byte order, Big5,
+  GB 18030, ISO 8859-1), for the save.
+- **`SheetSelectionAggregates` no longer counts a typed `true` as the number 1**, as in Excel.
+
 ## 1.18.1 — 2026-12-05
 
 Nothing in the Apple SDK's API or behaviour changes. This release keeps the Apple version in step with Windows and
