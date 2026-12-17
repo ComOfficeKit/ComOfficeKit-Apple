@@ -5,7 +5,8 @@
 ## 1.19.1 — 2026-12-06
 
 Spreadsheets can now be opened from and saved to CSV and TSV files. Members are added; nothing in the API changes or
-goes away. The evaluation key in the README works until 2027-01-01. (There was no 1.19.0 for Apple platforms; this
+goes away. The evaluation key in the README works until 2027-04-01; the key this release first shipped with ended
+2027-01-01. (There was no 1.19.0 for Apple platforms; this
 release carries its additions.)
 
 - **New: `DelimitedWorkbook`.**
